@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year 2027, Friends</title>
+<meta name="claude:search" content="A pixel-art New Year 2027 greeting page with fireworks and cats. Each friend has a cat holding a letter, unlocked by a short mini-game. Night sky, retro game style, Taglish messages.">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{background:#2b1455}
+body{margin:0;min-height:100vh;background:linear-gradient(#120a2e,#2b1455 60%,#5a2a6e) fixed;color:#fff6e9;font:19px/1.6 'Pixelify Sans',monospace;text-align:center}
+h1,h2,button{font-family:'Press Start 2P',monospace}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+main{position:relative;max-width:640px;margin:auto;padding:32px 16px 140px}
+h1{font-size:clamp(20px,6vw,34px);line-height:1.6;color:#ffd866;text-shadow:4px 4px 0 #d6336c;margin:8px 0 12px}
+.cats{display:flex;justify-content:center;gap:28px;margin:18px 0}
+.cat{width:88px;image-rendering:pixelated;animation:hop 1s steps(2) infinite;cursor:pointer}
+.cat:nth-child(2){animation-delay:.33s}.cat:nth-child(3){animation-delay:.66s}
+@keyframes hop{50%{transform:translateY(-8px)}}
+#list{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:24px}
+.env{background:#ffe3ef;color:#4a1942;border:4px solid #fff;box-shadow:6px 6px 0 #d6336c;padding:14px 10px;width:170px;font-size:10px;line-height:1.8;cursor:pointer}
+.env span{display:block;font-size:30px;margin-bottom:6px}
+.env:hover,.env:focus-visible{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #ffd866;outline:none}
+dialog{background:#fff6e9;color:#3b1640;border:5px solid #d6336c;box-shadow:8px 8px 0 #000;width:min(92vw,460px);padding:22px;text-align:left}
+dialog::backdrop{background:#0a0420cc}
+dialog h2{font-size:14px;line-height:1.7;color:#d6336c}
+.env{position:relative;padding-top:8px}
+.env .holder{display:block;width:72px;margin:0 auto;image-rendering:pixelated}
+.env .paper{display:block;position:relative;font-size:30px;margin:-10px 0 6px}
+.env .paper i,.paws i{position:absolute;top:2px;width:20px;height:14px;background:var(--fur);border:3px solid #241038}
+.env .paper i:first-child,.paws i:first-child{left:22%}.env .paper i:last-child,.paws i:last-child{right:22%}
+#holder{display:block;width:90px;margin:0 auto -4px;image-rendering:pixelated}
+.paws{position:relative;height:8px;width:130px;margin:0 auto;border-top:0}.paws i{top:-2px}.paws i:first-child{left:6px}.paws i:last-child{right:6px}
+#to{border-top:4px dashed #d6336c;padding-top:14px;margin-top:0}
+#game{text-align:center;touch-action:manipulation}
+#game button{font-size:11px;cursor:pointer;border:4px solid #3b1640;background:#ffe3ef;color:#3b1640;padding:10px}
+.grid{display:grid;gap:10px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+#game .grid button{font-size:26px;min-height:70px;padding:4px}
+.field{position:relative;height:230px;background:#241038;overflow:hidden;touch-action:none;margin:10px 0}
+.field span{position:absolute;font-size:30px;line-height:1}
+#game .field button{position:absolute;background:none;border:0;font-size:32px;padding:6px}
+.bar{position:relative;height:34px;border:4px solid #3b1640;background:#241038;margin:16px 0}
+.bar b{position:absolute;top:0;bottom:0;left:38%;width:24%;background:#8cff98}
+.bar em{position:absolute;top:-6px;bottom:-6px;width:8px;background:#ffd866}
+.sound{display:block;margin:0 0 0 auto;font-size:8px;padding:8px;background:#ffd866;color:#3b1640;border:3px solid #3b1640;cursor:pointer}
+.field.show{height:190px}.shooter{position:absolute;bottom:4px;left:calc(50% - 30px);width:60px;image-rendering:pixelated}
+#game .stick,.field .stick{left:calc(50% + 32px);bottom:6px;font-size:26px}
+#splash{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px;background:#120a2ef2}
+#splash h2{color:#ffd866;line-height:1.8;margin:0}#splash[hidden]{display:none}
+#start{font-size:14px;padding:18px;background:#ffd866;color:#3b1640;border:4px solid #fff;box-shadow:6px 6px 0 #d6336c;cursor:pointer}
+#close{display:block;margin:18px auto 0;background:#ffd866;border:4px solid #3b1640;padding:10px 14px;font-size:10px;cursor:pointer;color:#3b1640}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="splash">
+  <h2>YOU HAVE<br>NEW MAIL 💌</h2>
+  <button id="start">▶ TAP TO START</button>
+  <p>Turn up your volume!</p>
+</div>
+<main>
+  <h1>HAPPY NEW YEAR<br>2027!</h1>
+  <p>Para sa mga favorite humans ko ♡</p>
+  <button class="sound">🔊 MUSIC ON</button>
+  <div class="cats" id="cats"></div>
+  <div id="list"></div>
+  
+</main>
+<dialog id="letter" aria-labelledby="to">
+  <button class="sound">🔊 MUSIC ON</button>
+  <canvas id="holder" width="12" height="11" aria-hidden="true"></canvas>
+  <div class="paws"><i></i><i></i></div>
+  <h2 id="to"></h2>
+  <div id="game"></div>
+  <div id="note" hidden><p id="msg"></p><p>Love,<br>Lian 🐾</p></div>
+  <button id="close">ISARA</button>
+</dialog>
+<script>
+const friends=[["Riamie", "Riam", "Happy New Year, Riam! Congrats, beh, nairaos mo ang year na ito kahit ang daming ganap. Sana kayanin mo ulit next year, kahit gaano pa kahirap ang mga plot twist. Bawal sumuko ha, kasi hindi ka ma-re-resurrect like Kim Dokja. Kaya alagaan mo ang sarili mo at magpahinga ka rin paminsan-minsan. Thank you for being part of my year. I hope 2027 gives you more wins, more sleep, and fewer reasons to cry. God bless!", "#ffb454", "boomGame"], ["Princess Ira", "Ira", "Happy New Year, Ira, from me and froggie, charezz! Congrats, natapos mo ang 2026 kahit ilang beses kang dinalaw ng sakit. Sana next year hindi ka na nagkakasakit every occasion, beh, sayang ang ganap kapag wala ka. Pero kung kailangan mo ng med, bibilhan pa rin kita. Ingatz always, and goodluck sa acads, kasi I know you will do well, you always do. Thank you for being you. I hope 2027 gives you good health and happy days. God bless!", "#f4f0ff", "memoryGame"], ["Rovelyn", "JB", "Happy New Year, JB! Congrats, na-survive natin ang first sem sa UPLB, beh! Natakasan na rin natin si Mama Rhina, at miss ka na raw ni Jose (jk <3). Para kang proton, kasi kahit ang gulo ng paligid, positive ka pa rin. Thank you for making our first sem a little more joyful. Sana marami pa tayong tawanan sa mga susunod na sem. Stay bright and keep being cheerful to everyone. God bless!", "#8d86a8", "findGame"], ["Rhea", "Andreaa", "Happy New Year, Andreaa! Congrats, na-survive mo ang 2026! Sure ako na mamaw ka pa rin next year, hindi lang sa laro, syempre palo din sa acads. Thank you sa pagpapatawa sa akin, lalo na nung down na down ako sa math. Thank you rin sa chika about sa skinny jeans ni sir, kasi kahit papaano nabawasan ang lungkot ko haha. Kahit hindi na tayo super classmates, hindi ko makakalimutan yon. I hope you are always doing well and getting the best in everything. God bless!", "#c98a5b", "fishGame"], ["Anna Kim", "Kim", "Happy New Year, Kim! Congrats, natapos natin ang 2026 pati ang chem, seatmate! Sana next sem ulit, charezz (pero slightly seryoso). Thank you so much, Kim, lalo na nung ilang araw akong absent dahil galing akong hospital TT. Hinding-hindi ko rin makakalimutan ang Brazilian dance niyo ni Andrea, lalo na pag bio. Ang saya mong kasama, kaya sana hindi ka magsawa sa akin. I hope you stay healthy and happy in 2027. God bless!", "#ff9ec4", "fuseGame"]];
+const $=id=>document.getElementById(id);
+const art=["X..........X","XX........XX","XPX......XPX","XXXXXXXXXXXX","XXXXXXXXXXXX","XXKXXXXXXKXX","XXKXXXXXXKXX","XPXXXPPXXXPX","XXXXKXXKXXXX",".XXXXXXXXXX.","..XXXXXXXX.."];
+function paint(c,col){
+  c.width=12;c.height=11;const g=c.getContext('2d');
+  art.forEach((r,y)=>[...r].forEach((p,x)=>{if(p!=='.'){g.fillStyle={X:col,P:col==='#ff9ec4'?'#d6336c':'#ff7aa8',K:'#241038'}[p];g.fillRect(x,y,1,1)}}));
+}
+let timers=[],keys=null;
+function stop(){timers.forEach(clearInterval);timers=[];keys=null}
+const later=(f,t)=>timers.push(setTimeout(f,t)), every=(f,t)=>timers.push(setInterval(f,t));
+function el(tag,text,parent){const e=document.createElement(tag);if(text)e.textContent=text;parent?.append(e);return e}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function findGame(box,win){
+  const say=el('p','TAP a box to find the hidden cat.',box),grid=el('div','',box);grid.className='grid g3';
+  let hide=Math.random()*3|0,done=false;
+  [0,1,2].forEach(i=>{const b=el('button','📦',grid);b.setAttribute('aria-label','Box '+(i+1));b.onclick=()=>{
+    if(done)return;
+    if(i===hide){done=true;sfx.good();b.textContent='🐱';say.textContent='You found it!';later(win,800)}
+    else{sfx.bad();b.textContent='💨';say.textContent='Not here. TAP another box!';later(()=>b.textContent='📦',600)}}});
+}
+function memoryGame(box,win){
+  const say=el('p','TAP two cards to flip them. Find all 4 matching pairs!',box),grid=el('div','',box);grid.className='grid g4';
+  let first=null,lock=false,pairs=0;
+  shuffle(['🐱','🐟','⭐','🎆','🐱','🐟','⭐','🎆']).forEach((v,i)=>{const b=el('button','❔',grid);b.setAttribute('aria-label','Card '+(i+1));b.onclick=()=>{
+    if(lock||b.textContent!=='❔')return;
+    b.textContent=v;b.setAttribute('aria-label',v);
+    if(!first){first=b;return}
+    const a=first;first=null;
+    if(a.textContent===v){sfx.good();if(++pairs===4){say.textContent='Great job!';later(win,800)}}
+    else{sfx.bad();lock=true;later(()=>{a.textContent=b.textContent='❔';lock=false},800)}}});
+}
+function boomGame(box,win){
+  const say=el('p','TAP START, then TAP each firework 🎆. Get 10 in 20 seconds!',box),field=el('div','',box);field.className='field';
+  const go=el('button','START',box);
+  go.onclick=()=>{
+    stop();go.hidden=true;let n=0,t=20;
+    const show=()=>{say.textContent=n+'/10 · '+t+'s'};
+    const spawn=()=>{field.textContent='';const b=el('button','🎆',field);b.setAttribute('aria-label','Firework');b.style.left=Math.random()*80+'%';b.style.top=Math.random()*75+'%';
+      b.onclick=()=>{n++;sfx.pop();boom();show();if(n===10){stop();field.textContent='🎉';later(win,700)}else spawn()}};
+    show();spawn();
+    every(()=>{t--;show();if(!t){stop();field.textContent='';sfx.bad();say.textContent='Time is up! '+n+'/10. TAP START to try again.';go.hidden=false}},1000);
+  };
+}
+function fishGame(box,win){
+  const say=el('p','SLIDE your finger left or right to move the cat. Catch 5 fish! (On a computer: move the mouse or use the arrow keys.)',box),field=el('div','',box);field.className='field';field.tabIndex=0;
+  const cat=el('span','🐱',field),fish=el('span','🐟',field);
+  let cx=50,fx=20+Math.random()*60,fy=0,n=0;
+  const draw=()=>{cat.style.cssText='bottom:6px;left:calc('+cx+'% - 18px)';fish.style.cssText='top:'+fy+'px;left:calc('+fx+'% - 18px)'};
+  const move=v=>{cx=Math.max(8,Math.min(92,v));draw()};
+  field.onpointermove=field.onpointerdown=e=>{const r=field.getBoundingClientRect();move((e.clientX-r.left)/r.width*100)};
+  keys=e=>{if(e.key==='ArrowLeft'){e.preventDefault();move(cx-8)}if(e.key==='ArrowRight'){e.preventDefault();move(cx+8)}};
+  draw();field.focus();
+  every(()=>{fy+=4;
+    if(fy>=190){if(Math.abs(fx-cx)<15){n++;sfx.good();say.textContent='Caught: '+n+'/5';if(n===5){stop();fish.remove();later(win,700);return}}if(Math.abs(fx-cx)>=15)sfx.bad();fy=0;fx=12+Math.random()*76}
+    draw()},30);
+}
+function launch(stage,cat,n){
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const at=[25,75,50][n-1],cols=['#ffd866','#6ee7ff','#8cff98','#ff5d8f','#b28dff'];
+  const dot=(x,y,col,size)=>{const d=el('i','',stage);d.style.cssText='position:absolute;left:'+x+'%;top:'+y+'px;width:'+size+'px;height:'+size+'px;background:'+col;return d};
+  const burst=()=>{
+    const count=n===3?48:28;
+    for(let i=0;i<count;i++){
+      const a=i/count*6.283,r=(i%2?70:42)*(n===3?1.25:1),d=dot(at,50,cols[(i+n)%5],7);
+      if(calm){d.style.transform='translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px)';later(()=>d.remove(),900)}
+      else d.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+Math.cos(a)*r+'px,'+(Math.sin(a)*r+18)+'px)',opacity:0}],{duration:900,easing:'ease-out',fill:'forwards'}).onfinish=()=>d.remove();
+    }
+    sfx.pop();
+  };
+  if(calm)return burst();
+  cat.animate([{transform:'translateY(0)'},{transform:'translateY(-18px)'},{transform:'translateY(0)'}],{duration:350});
+  const rocket=dot(50,130,'#ffd866',9);
+  rocket.animate([{left:'50%',top:'130px'},{left:at+'%',top:'50px'}],{duration:350,fill:'forwards'}).onfinish=()=>{rocket.remove();burst()};
+}
+function fuseGame(box,win){
+  const say=el('p','TAP the LIGHT button when the yellow marker is inside the green zone. Do it 3 times!',box);const stage=el('div','',box);stage.className='field show';
+  const cat=el('canvas','',stage);cat.className='shooter';paint(cat,'#ff9ec4');
+  const stick=el('span','🧨',stage);stick.className='stick';
+  const bar=el('div','',box);bar.className='bar';
+  el('b','',bar);const mark=el('em','',bar),go=el('button','🔥 LIGHT',box);
+  let p=0,d=1,n=0;
+  every(()=>{p+=d*1.6;if(p>=97||p<=0)d=-d;mark.style.left=p+'%'},25);
+  go.onclick=()=>{if(n===3)return;
+    if(p>=36&&p<=61){n++;sfx.pop();launch(stage,cat,n);say.textContent='Nice hit! '+n+'/3';if(n===3){stop();later(win,1600)}}
+    else sfx.bad(),say.textContent='Almost! '+n+'/3'};
+}
+const games={findGame,memoryGame,boomGame,fishGame,fuseGame};
+
+friends.forEach(([n,nick,m,col,game])=>{
+  const b=el('button','',$('list'));b.className='env';b.style.setProperty('--fur',col);
+  const c=el('canvas','',b);c.className='holder';paint(c,col);
+  const p=el('span','',b);p.className='paper';p.innerHTML='<i></i>💌<i></i>';
+  b.append(n);
+  b.onclick=()=>{
+    stop();$('to').textContent='Para kay '+n;$('msg').textContent=m;$('note').hidden=true;
+    const box=$('game');box.textContent='';box.hidden=false;
+    paint($('holder'),col);$('letter').style.setProperty('--fur',col);$('letter').showModal();
+    games[game](box,()=>{sfx.win();box.hidden=true;$('to').textContent='Dear '+nick+',';$('note').hidden=false;for(let i=0;i<5;i++)setTimeout(boom,i*200)});
+  };
+});
+$('start').onclick=()=>{$('splash').hidden=true;for(let i=0;i<4;i++)setTimeout(boom,i*200)};
+$('start').focus();
+$('close').onclick=()=>$('letter').close();
+$('letter').addEventListener('close',stop);
+addEventListener('keydown',e=>keys?.(e));
+
+["#ffb454","#f4f0ff","#8d86a8"].forEach(col=>{
+  const c=el('canvas','',$('cats'));c.className='cat';paint(c,col);
+  c.onclick=()=>{sfx.meow();boom();const s=el('div','meow!',document.body);s.style.cssText='position:fixed;left:50%;top:30%;transform:translateX(-50%);font-size:32px;color:#ffd866;pointer-events:none';setTimeout(()=>s.remove(),700)};
+});
+
+let ac,master,muted=false,nextNote=0,idx=0;
+const tune=[[60,1],[65,1.5],[65,.5],[65,1],[69,1],[67,1.5],[65,.5],[67,1],[69,1],[65,1.5],[65,.5],[69,1],[72,1],[74,3],[74,1],[72,1.5],[69,.5],[69,1],[65,1],[67,1.5],[65,.5],[67,1],[69,1],[65,1.5],[62,.5],[62,1],[60,1],[65,3]];
+const hz=m=>440*2**((m-69)/12);
+function tone(f,dur,type,vol,at,to){
+  if(!ac||muted)return;const t=at??ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(master);o.start(t);o.stop(t+dur);
+}
+function music(){
+  if(muted||ac.state!=='running')return;
+  if(nextNote<ac.currentTime)nextNote=ac.currentTime+.05;
+  while(nextNote<ac.currentTime+.4){
+    const [m,beats]=tune[idx],beat=60/138;
+    tone(hz(m),beats*beat*.9,'square',.05,nextNote);
+    for(let i=0;i<beats;i++)tone(hz(i%2?53:41),.18,'triangle',.12,nextNote+i*beat);
+    nextNote+=beats*beat;idx=(idx+1)%tune.length;
+  }
+}
+const run=(notes,type,gap)=>notes.forEach((m,i)=>ac&&tone(hz(m),.14,type,.14,ac.currentTime+i*gap));
+const sfx={
+  click:()=>tone(660,.07,'square',.08),
+  good:()=>run([76,83],'square',.08),
+  bad:()=>tone(220,.22,'sawtooth',.08,undefined,110),
+  pop:()=>tone(900,.25,'square',.12,undefined,90),
+  meow:()=>{tone(500,.15,'triangle',.25,undefined,900);ac&&tone(900,.25,'triangle',.25,ac.currentTime+.15,450)},
+  win:()=>run([72,76,79,84,79,84],'square',.11)
+};
+function startAudio(){
+  if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();master=ac.createGain();master.connect(ac.destination);setInterval(music,100)}
+  if(ac.state!=='running')ac.resume();
+}
+addEventListener('click',e=>{
+  startAudio();
+  const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('sound')){muted=!muted;if(master)master.gain.value=muted?0:1;document.querySelectorAll('.sound').forEach(x=>x.textContent=muted?'🔇 MUSIC OFF':'🔊 MUSIC ON')}
+  else sfx.click();
+},true);
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+
+const sky=$('sky'),x=sky.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let parts=[],stars=[];
+function size(){sky.width=Math.ceil(innerWidth/4);sky.height=Math.ceil(innerHeight/4);stars=Array.from({length:60},()=>[Math.random()*sky.width|0,Math.random()*sky.height|0])}
+addEventListener('resize',size);size();
+function boom(px,py){
+  if(calm)return;
+  px??=sky.width*(.1+Math.random()*.8);py??=sky.height*(.1+Math.random()*.45);
+  const col=['#ff5d8f','#ffd866','#6ee7ff','#b28dff','#8cff98'][Math.random()*5|0];
+  for(let i=0;i<48;i++){const a=i/48*6.283,s=i%2?1.3:.75;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:45+Math.random()*20,col})}
+}
+addEventListener('pointerdown',e=>{if(!e.target.closest('button,dialog,.cat'))boom(e.clientX/4,e.clientY/4)});
+(function loop(){
+  x.clearRect(0,0,sky.width,sky.height);
+  x.fillStyle='#fff';stars.forEach(([a,b])=>{if(Math.random()>.02)x.fillRect(a,b,1,1)});
+  parts=parts.filter(p=>p.l>0);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.98;p.l--;x.fillStyle=p.col;const s=p.l>20?2:1;x.fillRect(p.x|0,p.y|0,s,s)});
+  requestAnimationFrame(loop);
+})();
+boom();setInterval(boom,900);
+</script>
+</body>
+</html>
